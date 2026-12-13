@@ -254,16 +254,21 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 
 @media (min-width: 960px) {
-    .hero { padding-top: 40px; }
-    .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: center; gap: 24px; }
-    .hero-copy { padding: 24px 0 104px; }
-    .hero-benefits { grid-auto-flow: row; gap: 10px; }
+    .hero { padding-top: 32px; }
+    /* el texto arranca arriba (antes se centraba contra la imagen y sumaba espacio) */
+    .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: start; gap: 24px; }
+    .hero-copy { padding: 0 0 76px; }
+    .hero .lead { margin-top: 16px; }
+    .hero-benefits { grid-auto-flow: row; gap: 8px; margin-top: 18px; }
+    .hero-actions { margin-top: 24px; }
+    .hero-place { margin-top: 18px; }
     .hero-media { margin: 0 calc((100vw - min(var(--container), 100vw)) / -2 - var(--gutter)) 0 0; align-self: stretch; display: flex; align-items: flex-end; }
     .hero-panel {
         inset: 6% 0 0 12%;
         clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
     }
-    .hero-media img { max-width: none; width: 108%; margin: 0 0 0 -4%; }
+    /* proporción intacta: se limita el alto y el ancho se ajusta solo */
+    .hero-media img { width: 108%; max-width: none; height: auto; max-height: 560px; object-fit: contain; object-position: left bottom; margin: 0 0 0 -4%; }
 }
 
 /* --------------------------------------------------------------------------
@@ -832,4 +837,67 @@ body.has-sticky .floating-whatsapp { bottom: calc(12px + env(safe-area-inset-bot
     .horarios-list { flex-wrap: nowrap; gap: 8px; }
     .horario { padding: 8px 12px; font-size: 1rem; gap: 6px; }
     .horario .icon { width: 18px; height: 18px; }
+}
+
+/* --------------------------------------------------------------------------
+   Hero desktop: la placa celeste sube hasta el borde superior y pasa por
+   detrás del navbar. Solo desktop; mobile no se modifica.
+   -------------------------------------------------------------------------- */
+@media (min-width: 960px) {
+    /* El hero se desliza por debajo del header (sticky, z-index 50) sin mover el contenido */
+    .hero {
+        margin-top: calc(var(--header-h) * -1);
+        padding-top: calc(var(--header-h) + 32px);
+    }
+    .hero-panel {
+        top: calc((var(--header-h) + 32px) * -1);
+        background: linear-gradient(180deg, #EEF8FC 0%, var(--sky-soft) 22%, #D3ECF7 100%);
+    }
+
+    /* Arriba de todo el header es transparente para que se vea la placa;
+       al hacer scroll vuelve a ser blanco (clase .scrolled existente). */
+    .site-header {
+        transition: background-color .25s var(--ease), border-color .2s, box-shadow .2s, backdrop-filter .25s;
+    }
+    .site-header:not(.scrolled) {
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Hero desktop: atmósfera de depósito + curva de marca.
+   Fondo = solo el sector del depósito (sin personas) de una foto propia,
+   desenfocado y lavado con celeste; el recorte del transportista sigue
+   siendo el protagonista. Solo desktop: mobile no descarga ni ve esto.
+   -------------------------------------------------------------------------- */
+@media (min-width: 960px) {
+    .hero-panel {
+        left: 6%;
+        clip-path: none;
+        border-top-left-radius: 86% 100%;
+        overflow: hidden;
+        background:
+            /* el borde superior se aclara para que el menú se lea limpio */
+            linear-gradient(180deg, rgba(238, 248, 252, .92) 0%, rgba(238, 248, 252, 0) 22%),
+            /* lavado celeste: más fuerte del lado del texto */
+            linear-gradient(100deg, rgba(232, 246, 252, .94) 0%, rgba(214, 238, 248, .5) 38%, rgba(0, 143, 195, .16) 100%),
+            /* la parte baja se funde en celeste liso detrás del vehículo */
+            linear-gradient(180deg, rgba(211, 236, 247, 0) 42%, rgba(211, 236, 247, .9) 70%, #D3ECF7 84%),
+            url("img/web/hero-fondo-deposito.webp") right top / cover no-repeat,
+            #D3ECF7;
+    }
+    /* curva azul por detrás de la placa (se ve como una franja que se afina en los extremos) */
+    .hero-media::before {
+        content: "";
+        position: absolute;
+        top: calc((var(--header-h) + 32px) * -1);
+        right: 0;
+        bottom: 0;
+        left: calc(6% - 30px);
+        border-top-left-radius: 86% 100%;
+        background: linear-gradient(160deg, #36B3E0 0%, var(--sky) 45%, var(--sky-strong) 100%);
+        pointer-events: none;
+    }
 }
