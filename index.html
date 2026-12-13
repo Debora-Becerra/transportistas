@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
@@ -7,30 +7,19 @@
     <title>Fixy Logística - Sumate como Transportista</title>
     <meta name="description"
         content="Sumate como Transportista a Fixy. Operación zonificada, recorridos claros y pagos transparentes para última milla en CABA y Gran Buenos Aires.">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="theme-color" content="#008FC3">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Fixy Logística - Sumate como Transportista">
+    <meta property="og:description" content="Tenés el vehículo. Nosotros, los envíos. Conocé tarifas, zonas y modalidad de trabajo en una charla informativa.">
+    <meta property="og:image" content="img/web/hero-1200.webp">
+    <link rel="icon" href="Logo.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=2">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        fixy: {
-                            blue: '#008FC3',
-                            yellow: '#FBBE37',
-                            grey: '#9EA3A5',
-                            paper: '#F3F3F2',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'], // Fallback for Filson Pro
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="img/web/hero-1200.webp" imagesrcset="img/web/hero-720.webp 720w, img/web/hero-1200.webp 1200w" imagesizes="(min-width: 960px) 50vw, 100vw">
+    <link rel="stylesheet" href="styles.css?v=3">
+    <script>document.documentElement.classList.add('js');</script>
 
     <!-- Meta Pixel Code -->
     <script>
@@ -55,608 +44,585 @@
 
 </head>
 
-<body class="bg-white text-gray-800 font-sans antialiased">
+<body>
+    <!-- Íconos (sprite) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4m8-4v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4zM4 7l8 4 8-4M12 11v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+        <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+        <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3.5 11 20.5 3.5 13 20.5l-2-7.5-7.5-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+        <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+        <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4.6 15a8 8 0 1 0 1.9-8.3L4 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 18h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5.5M12 7.6v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-boxes" viewBox="0 0 24 24"><path d="M8 3.5h8v7H8zM3 13.5h8v7H3zM13 13.5h8v7h-8zM10.5 3.5v2.5m-2.5 10h3m5 0h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="currentColor"/><path d="M2.5 19.5c.4-3.6 3-5.6 6.5-5.6s6.1 2 6.5 5.6z" fill="currentColor"/><circle cx="17" cy="9" r="2.5" fill="currentColor" opacity=".75"/><path d="M15.8 13.8c3 .1 5.2 1.8 5.7 5.2h-4.3c-.2-2-.7-3.7-1.4-5.2z" fill="currentColor" opacity=".75"/></symbol>
+        <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16.5V12l2-5h12l2 5v4.5M4 16.5h16M4 12h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="16.5" r="1.8" fill="currentColor"/><circle cx="16.5" cy="16.5" r="1.8" fill="currentColor"/></symbol>
+        <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16.02 4C9.39 4 4 9.32 4 15.86c0 2.1.56 4.16 1.63 5.96L4.5 28l6.35-1.66A12.1 12.1 0 0 0 16.02 27C22.65 27 28 21.68 28 15.86S22.65 4 16.02 4Zm0 20.96c-1.64 0-3.25-.44-4.66-1.27l-.34-.2-3.76.98.99-3.61-.22-.37a9.65 9.65 0 0 1-1.49-5.12c0-5.12 4.25-9.29 9.48-9.29s9.48 4.17 9.48 9.29-4.25 9.59-9.48 9.59Z"/></symbol>
+        <symbol id="i-warehouse" viewBox="0 0 24 24"><path d="M3 20V9l9-5 9 5v11M7 20v-7h10v7M7 16h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    </svg>
 
-    <!-- Navbar -->
-    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-sm shadow-sm transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <div class="flex-shrink-0 flex items-center">
-                    <img src="./Logo.png" alt="Fixy Logística" class="h-10 w-auto">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <!-- 01 · Navegación -->
+    <header class="site-header" id="navbar">
+        <div class="container header-inner">
+            <a href="#inicio" class="brand" aria-label="Fixy Logística, ir al inicio">
+                <img src="./Logo.png" alt="Fixy Logística" width="606" height="188">
+            </a>
+            <nav class="main-nav" id="mobile-menu" aria-label="Principal">
+                <a href="#como-funciona">Cómo funciona</a>
+                <a href="#zonas">Zonas y tarifas</a>
+                <a href="#requisitos">Requisitos</a>
+                <a href="#charlas">Charlas informativas</a>
+            </nav>
+            <a href="#registro" class="btn btn-sun btn-sm header-cta" data-cta="header">Registrar asistencia</a>
+            <button id="mobile-menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+                <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="contenido">
+
+        <!-- 02 · Hero -->
+        <section id="inicio" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow">Sumate como transportista</p>
+                    <h1>Tenés el vehículo.<br><span class="accent">Nosotros, los envíos.</span></h1>
+                    <p class="lead">Generá ingresos realizando entregas con tu auto, moto o utilitario. Conocé nuestras tarifas, zonas de reparto y modalidad de trabajo.</p>
+                    <ul class="hero-benefits">
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Tarifas por paquete</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Recorridos zonificados</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Pagos semanales o quincenales</li>
+                    </ul>
+                    <div class="hero-actions">
+                        <a href="#registro" class="btn btn-sun btn-lg" data-cta="hero">
+                            Quiero asistir a una charla
+                            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                        </a>
+                        <a href="#zonas" class="link-quiet">Ver zonas y tarifas</a>
+                    </div>
+                    <a class="hero-place" href="#charlas">
+                        <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+                        <span>Charlas presenciales en <strong>Parque Avellaneda, CABA</strong>. De lunes a viernes, sin turno previo.</span>
+                    </a>
                 </div>
-                <div class="hidden md:flex space-x-8">
-                    <a href="#inicio"
-                        class="text-gray-600 hover:text-fixy-blue font-medium transition-colors">Inicio</a>
-
-
-                    <a href="#como-trabajamos"
-                        class="text-gray-600 hover:text-fixy-blue font-medium transition-colors">Cómo Trabajamos</a>
-                    <a href="#zonas" class="text-gray-600 hover:text-fixy-blue font-medium transition-colors">Zonas</a>
-                    <a href="#requisitos"
-                        class="text-gray-600 hover:text-fixy-blue font-medium transition-colors">Requisitos</a>
-                    <a href="#charlas"
-                        class="text-gray-600 hover:text-fixy-blue font-medium transition-colors">Charlas</a>
-                </div>
-
-                <!-- Mobile menu button -->
-                <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-fixy-blue focus:outline-none">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                    </button>
+                <div class="hero-media">
+                    <div class="hero-panel" aria-hidden="true"></div>
+                    <img src="img/web/hero-1200.webp" srcset="img/web/hero-720.webp 720w, img/web/hero-1200.webp 1200w"
+                        sizes="(min-width: 960px) 50vw, 100vw" width="1200" height="800"
+                        alt="Transportista de Fixy con uniforme, de pie junto a su utilitario con el logo de Fixy" fetchpriority="high">
                 </div>
             </div>
-        </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#inicio"
-                    class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-fixy-blue hover:bg-gray-50 rounded-md">Inicio</a>
+        </section>
 
-
-                <a href="#como-trabajamos"
-                    class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-fixy-blue hover:bg-gray-50 rounded-md">Cómo
-                    Trabajamos</a>
-                <a href="#zonas"
-                    class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-fixy-blue hover:bg-gray-50 rounded-md">Zonas</a>
-                <a href="#requisitos"
-                    class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-fixy-blue hover:bg-gray-50 rounded-md">Requisitos</a>
-                <a href="#charlas"
-                    class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-fixy-blue hover:bg-gray-50 rounded-md">Charlas</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="inicio" class="pt-32 pb-8 bg-gradient-to-br from-gray-50 to-white overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-4xl mx-auto">
-                <h1 class="text-4xl tracking-tight font-extrabold text-gray-900 sm:text-5xl md:text-6xl mb-6">
-                    <span class="block">Sumate como</span>
-                    <span class="block text-fixy-blue">Transportista a Fixy</span>
-                </h1>
-                <p class="mt-3 text-base text-gray-500 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl">
-                    En Fixy los transportistas son parte central de la operación. Buscamos personas que quieran trabajar
-                    con reglas claras, recorridos definidos y pagos transparentes.
-                </p>
-                <div class="mt-8">
-                    <a href="#registro"
-   onclick="fbq('trackCustom', 'ClickFormularioTransportistas');"
-   class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-lg font-bold rounded-full text-white bg-fixy-blue hover:bg-sky-600 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all">
-    Registrá tu asistencia
-</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Cómo Trabajamos -->
-    <section id="como-trabajamos" class="pt-4 pb-16 bg-white overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div
-                    class="bg-white border border-gray-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow text-center">
-                    <div
-                        class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 text-fixy-blue">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7">
-                            </path>
-                        </svg>
-                    </div>
-                    <h3 class="font-bold text-gray-900 mb-2">Recorridos Zonificados</h3>
-                    <p class="text-gray-500 text-sm">Asignados mediante app.</p>
-                </div>
-                <div
-                    class="bg-white border border-gray-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow text-center">
-                    <div
-                        class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 text-fixy-blue">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
-                            </path>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="font-bold text-gray-900 mb-2">Zona Específica</h3>
-                    <p class="text-gray-500 text-sm">Operación dentro de una zona específica.</p>
-                </div>
-                <div
-                    class="bg-white border border-gray-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow text-center">
-                    <div
-                        class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 text-fixy-blue">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="font-bold text-gray-900 mb-2">Carga Rápida</h3>
-                    <p class="text-gray-500 text-sm">Tiempo promedio de carga: 30 minutos.</p>
-                </div>
-                <div
-                    class="bg-white border border-gray-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow text-center">
-                    <div
-                        class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 text-fixy-blue">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="font-bold text-gray-900 mb-2">App Inteligente</h3>
-                    <p class="text-gray-500 text-sm">Notificaciones automáticas al destinatario.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- Modalidades de Trabajo e Ingresos -->
-    <section class="py-16 bg-fixy-paper">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl text-center mb-12">Modalidades e Ingresos</h2>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-
-                <!-- Carga y recorrido (Izquierda) -->
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden border-t-8 border-fixy-blue h-full">
-                    <div class="p-8">
-                        <div class="flex items-center justify-between mb-6">
-                            <h3 class="text-2xl font-bold text-gray-900">Carga y recorrido</h3>
-                            <span
-                                class="bg-blue-100 text-fixy-blue text-xs font-bold px-3 py-1 rounded-full uppercase">Principal</span>
-                        </div>
-                        <ul class="space-y-4 text-gray-600">
-                            <li class="flex items-center"><span class="w-2 h-2 bg-fixy-blue rounded-full mr-3"></span>Horarios
-                                de carga: entre 5:30 y 11:00 hs. Las zonas más lejanas salen más temprano.</li>
-                            <li class="flex items-center"><span
-                                    class="w-2 h-2 bg-fixy-blue rounded-full mr-3"></span>Cantidad de carga: promedio
-                                entre 30 y 60 envíos diarios. Varía según volumen y capacidad del transportista.</li>
-                            <li class="flex items-center"><span
-                                    class="w-2 h-2 bg-fixy-blue rounded-full mr-3"></span>Finalización de recorrido:
-                                regreso al depósito para
-                                rendir al finalizar el recorrido.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Ingresos (Derecha) -->
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden border-t-8 border-fixy-blue h-full">
-                    <div class="p-8">
-                        <div class="flex items-center justify-between mb-6">
-                            <h3 class="text-2xl font-bold text-gray-900">Ingresos Estimados</h3>
-                            <span
-                                class="bg-blue-100 text-fixy-blue text-xs font-bold px-3 py-1 rounded-full uppercase">Variables</span>
-                        </div>
-
-                        <div class="space-y-8">
+        <!-- 03 · Tarifas y beneficios -->
+        <section class="facts" aria-label="Tarifas y condiciones">
+            <div class="container">
+                <div class="facts-card">
+                    <div class="facts-grid">
+                        <div class="fact">
+                            <svg class="fact-icon" aria-hidden="true"><use href="#i-box"/></svg>
                             <div>
-                                <p class="text-sm text-gray-500 uppercase tracking-wide font-semibold mb-1">Promedio por
-                                    paquete</p>
-                                <p class="text-4xl font-extrabold text-fixy-blue">$2.255 <span
-                                        class="text-2xl text-gray-400 font-normal">a</span> $4.538</p>
-                                <p class="text-xs text-gray-400 mt-1">Varía según zona.</p>
+                                <p class="fact-value"><span data-rango="desde">$2.255</span> a <span data-rango="hasta">$4.538</span></p>
+                                <p class="fact-label">por paquete</p>
                             </div>
-
-                            <div class="border-t border-gray-100 pt-6">
-                                <p class="text-sm text-gray-500 uppercase tracking-wide font-semibold mb-1">Mensual
-                                    Estimado</p>
-                                <p class="text-3xl font-extrabold text-gray-800">$1.700.000 <span
-                                        class="text-xl text-gray-400 font-normal">a</span> $2.900.000</p>
-                                <p class="text-sm text-gray-500 mt-1">Pagos semanales y quincenales.</p>
+                        </div>
+                        <div class="fact">
+                            <svg class="fact-icon" aria-hidden="true"><use href="#i-boxes"/></svg>
+                            <div>
+                                <p class="fact-value">30 a 60</p>
+                                <p class="fact-label">envíos diarios<br>en promedio</p>
+                            </div>
+                        </div>
+                        <div class="fact">
+                            <svg class="fact-icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+                            <div>
+                                <p class="fact-value fact-value-text">Pagos semanales<br>o quincenales</p>
                             </div>
                         </div>
                     </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-
-
-    <!-- Zonas (Interactive Map) -->
-    <section id="zonas" class="py-20 bg-[#f4f8fb]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-extrabold text-[#12324a] sm:text-4xl">Zonas de Cobertura</h2>
-                <p class="mt-4 text-xl text-[#425466] max-w-2xl mx-auto">
-
-                    Cubrimos Zona Sur, Oeste, Norte y CABA.<br>
-                    <span class="text-[#f4b400] font-semibold">Los colores del mapa indican el monto abonado por paquete
-                        según localidad.</span>
-                </p>
-            </div>
-
-            <div class="relative max-w-4xl mx-auto bg-white rounded-2xl overflow-hidden shadow-[0_16px_40px_rgba(0,0,0,0.08)] p-3 md:p-4">
-                <div class="relative overflow-hidden rounded-xl" id="map-container">
-                    <img src="./Mapa2026.png" alt="Mapa de Zonas Fixy" class="w-full h-auto object-cover">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Requirements -->
-    <section id="requisitos" class="py-16 bg-white">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-extrabold text-gray-900 text-center mb-12">Requisitos</h2>
-            <div class="bg-fixy-paper rounded-2xl p-8 md:p-12 shadow-inner">
-                <ul class="space-y-6">
-                    <li class="flex items-center bg-white p-4 rounded-lg shadow-sm">
-                        <svg class="h-8 w-8 text-fixy-blue mr-4 flex-shrink-0" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        <span class="text-lg text-gray-800 font-medium">Utilitarios, partner, motos o autos.</span>
-                    </li>
-                    <li class="flex items-center bg-white p-4 rounded-lg shadow-sm">
-                        <svg class="h-8 w-8 text-fixy-blue mr-4 flex-shrink-0" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                        </svg>
-                        <span class="text-lg text-gray-800 font-medium">Seguro al día.</span>
-                    </li>
-                    <li class="flex items-center bg-white p-4 rounded-lg shadow-sm">
-                        <svg class="h-8 w-8 text-fixy-blue mr-4 flex-shrink-0" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                        <span class="text-lg text-gray-800 font-medium">VTV vigente.</span>
-                    </li>
-                    <li class="flex items-center bg-white p-4 rounded-lg shadow-sm">
-                        <svg class="h-8 w-8 text-fixy-blue mr-4 flex-shrink-0" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                        </svg>
-                        <span class="text-lg text-gray-800 font-medium">Cédula verde o azul, según corresponda.</span>
-                    </li>
-                    <li class="flex items-center bg-white p-4 rounded-lg shadow-sm">
-                        <svg class="h-8 w-8 text-fixy-blue mr-4 flex-shrink-0" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
-                        </svg>
-                        <span class="text-lg text-gray-800 font-medium">Registro al día.</span>
-                    </li>
-                    <li class="flex items-center bg-white p-4 rounded-lg shadow-sm">
-                        <svg class="h-8 w-8 text-fixy-blue mr-4 flex-shrink-0" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                        </svg>
-                        <span class="text-lg text-gray-800 font-medium">Un servicio a nombre del titular, por ejemplo
-                            luz, gas o cable, que coincida con el domicilio del titular.</span>
-                    </li>
-                    <li class="flex items-center bg-white p-4 rounded-lg shadow-sm">
-                        <svg class="h-8 w-8 text-fixy-blue mr-4 flex-shrink-0" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
-                        </svg>
-                        <span class="text-lg text-gray-800 font-medium">App Mi Argentina instalada para validar
-                            identidad y licencia.</span>
-                    </li>
-                    <li class="flex items-center bg-white p-4 rounded-lg shadow-sm">
-                        <svg class="h-8 w-8 text-fixy-blue mr-4 flex-shrink-0" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                        <span class="text-lg text-gray-800 font-medium">Esta información se solicitará de forma
-                            digital.</span>
-                    </li>
-                </ul>
-
-                <!-- Documentación para la charla informativa -->
-                <div class="mt-10 bg-white p-6 md:p-8 rounded-xl shadow-md border-l-4 border-fixy-yellow">
-                    <h3 class="text-xl font-bold text-gray-900 mb-2">Para agilizar el proceso de contratación</h3>
-                    <p class="text-gray-600 mb-6">La documentación se solicitará de forma digital durante el proceso de
-                        incorporación:</p>
-
-                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                        <li class="flex items-center text-gray-700">
-                            <svg class="h-5 w-5 text-fixy-blue mr-3" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M5 13l4 4L19 7" />
-                            </svg>
-                            Cédula (ambos lados)
-                        </li>
-                        <li class="flex items-center text-gray-700">
-                            <svg class="h-5 w-5 text-fixy-blue mr-3" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M5 13l4 4L19 7" />
-                            </svg>
-                            DNI (ambos lados)
-                        </li>
-                        <li class="flex items-center text-gray-700">
-                            <svg class="h-5 w-5 text-fixy-blue mr-3" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M5 13l4 4L19 7" />
-                            </svg>
-                            Registro de conducir vigente (ambos lados)
-                        </li>
-                        <li class="flex items-center text-gray-700">
-                            <svg class="h-5 w-5 text-fixy-blue mr-3" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M5 13l4 4L19 7" />
-                            </svg>
-                            Servicio a nombre del titular
-                        </li>
-                    </ul>
-
-                    <div class="bg-blue-50 border border-blue-100 p-4 rounded-lg flex items-start">
-                        <svg class="h-6 w-6 text-fixy-blue mr-3 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        <p class="text-sm text-gray-700 font-medium">
-                            <span class="block text-fixy-blue font-bold mb-1">Dato Importante:</span>
-                            Debés tener descargada la aplicación <span class="uppercase font-bold">Mi Argentina</span>
-                            para validar tu identidad y licencia.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Proceso de Incorporación -->
-    <section id="charlas" class="py-20 bg-[#f5f7fa] text-gray-900 relative overflow-hidden">
-        <div
-            class="hidden absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]">
-        </div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-12">
-                <h2 class="text-4xl font-extrabold text-slate-800 sm:text-5xl">Charlas informativas</h2>
-                <p class="mt-5 max-w-3xl mx-auto text-lg leading-8 text-slate-600">
-                    Realizamos 3 charlas informativas grupales, de lunes a viernes, excepto feriados. Es clave que
-                    asistas para conocer la información y, si te gusta la metodología, puedas sumarte.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <div class="bg-white rounded-2xl p-8 md:p-10 border border-slate-200 shadow-sm text-center">
-                    <h3 class="text-2xl font-extrabold mb-6 text-fixy-blue">Horarios</h3>
-                    <div class="space-y-4 text-lg">
-                        <p class="bg-blue-50 border border-blue-100 py-3 px-4 rounded-xl inline-block w-full text-slate-800 font-bold shadow-sm">11:00 hs</p>
-                        <p class="bg-blue-50 border border-blue-100 py-3 px-4 rounded-xl inline-block w-full text-slate-800 font-bold shadow-sm">14:00 hs</p>
-                        <p class="bg-blue-50 border border-blue-100 py-3 px-4 rounded-xl inline-block w-full text-slate-800 font-bold shadow-sm">17:00 hs</p>
-                    </div>
-                </div>
-                <div
-                    class="bg-white rounded-2xl p-8 md:p-10 border border-slate-200 shadow-sm text-center flex flex-col justify-center">
-                    <h3 class="text-2xl font-extrabold mb-6 text-fixy-blue">Ubicación</h3>
-                    <p class="text-2xl font-extrabold leading-snug text-slate-800 mb-4">Fernández 1957 - Parque Avellaneda, Capital Federal. CP 1407</p>
-                    <p class="text-sm md:text-base leading-6 text-slate-600">No necesitás turno previo ni confirmación para asistir. De todos modos, te pedimos que completes el formulario de registro para ayudarnos a organizar mejor las charlas.</p>
-                </div>
-            </div>
-
-           <!-- <div
-                class="mt-8 max-w-4xl mx-auto rounded-xl overflow-hidden border border-white/20 shadow-lg relative bg-white/10 backdrop-blur-md">
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3281.077227447668!2d-58.46824902315724!3d-34.64619711684497!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccbd4d95267ad%3A0xe54955b93192070e!2sAv.%20Fern%C3%A1ndez%20de%20la%20Cruz%201957%2C%20C1407%20CABA!5e0!3m2!1ses!2sar!4v1714489345265"
-                    width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
-            </div> -->
-
-            <div class="mt-10 max-w-4xl mx-auto">
-                <p class="bg-[#fff4d6] border border-yellow-200 border-l-4 border-l-fixy-yellow text-amber-900 font-semibold text-base md:text-lg leading-7 px-6 py-5 rounded-xl shadow-sm">
-                    No realizamos charlas informativas en otros horarios. La tolerancia de espera es de 5 minutos. Si la
-                    charla ya comenzó, podés asistir a cualquiera de los horarios posteriores.
-                </p>
-            </div>
-
-            <div class="mt-8 text-center">
-<a href="#registro"
-   onclick="fbq('trackCustom', 'ClickFormularioTransportistas');"
-   class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-lg font-bold rounded-full text-white bg-fixy-blue hover:bg-sky-600 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all">
-    Registrar asistencia
-</a>
-            </div>
-
-            <div id="registro" class="mt-12 max-w-4xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-[0_16px_40px_rgba(0,0,0,0.08)] p-6 md:p-10">
-                <div class="text-center mb-8">
-                    <h3 class="text-3xl font-extrabold text-slate-800">Registrá tu asistencia</h3>
-                    <p class="mt-3 max-w-2xl mx-auto text-base md:text-lg leading-7 text-slate-600">
-                        Completá tus datos y seleccioná el día y horario en el que vas a asistir a la charla informativa.
+                    <p class="facts-note">
+                        <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+                        Los montos varían según la zona. La cantidad de envíos depende de la demanda y de la capacidad de cada transportista.
                     </p>
                 </div>
-
-                <form id="registroForm" class="grid grid-cols-1 md:grid-cols-2 gap-5" novalidate>
-                    <div class="form-field md:col-span-2">
-                        <label for="full-name">Nombre y apellido</label>
-                        <input type="text" id="full-name" name="nombre_apellido" placeholder="Ej: Juan Pérez" required>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="whatsapp-phone">Teléfono WhatsApp</label>
-                        <input type="tel" id="whatsapp-phone" name="whatsapp" inputmode="numeric" autocomplete="tel"
-                            placeholder="Ej: 11 2345 6789" required>
-                        <p class="form-help">Usaremos este número para contactarte si es necesario.</p>
-                        <p id="whatsapp-phone-error" class="form-error" aria-live="polite"></p>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="attendance-date">Día de asistencia</label>
-                        <input type="date" id="attendance-date" name="dia_asistencia" required>
-                        <p id="attendance-date-error" class="form-error" aria-live="polite"></p>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="attendance-time">Horario de asistencia</label>
-                        <select id="attendance-time" name="horario_asistencia" required>
-                            <option value="">Seleccionar horario</option>
-                            <option value="11:00">11:00 hs</option>
-                            <option value="14:00">14:00 hs</option>
-                            <option value="17:00">17:00 hs</option>
-                        </select>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="residence-zone">¿De qué zona sos?</label>
-                        <input type="text" id="residence-zone" name="zona"
-                            placeholder="Ej: Lomas de Zamora, San Martín, CABA" required>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="vehicle-type">Tipo de vehículo</label>
-                        <select id="vehicle-type" name="tipo_vehiculo" required>
-                            <option value="">Seleccionar vehículo</option>
-                            <option value="Moto">Moto</option>
-                            <option value="Auto">Auto</option>
-                            <option value="Utilitario">Utilitario</option>
-                            <option value="Partner">Partner</option>
-                            <option value="Otro">Otro</option>
-                        </select>
-                    </div>
-
-                    <div class="md:col-span-2">
-                        <button type="submit" class="form-submit-btn">Enviar registro</button>
-                        <p id="formMessage" class="form-success" role="status" aria-live="polite"></p>
-                        <a id="whatsappFallback" class="whatsapp-fallback-btn hidden" href="https://wa.link/z41rr9"
-                            target="_blank" rel="noopener">Abrir WhatsApp</a>
-                    </div>
-                </form>
             </div>
-        </div>
-    </section>
+        </section>
 
+        <!-- 04 · Mapa interactivo -->
+        <section id="zonas" class="section map-section">
+            <div class="container">
+                <header class="section-head">
+                    <p class="eyebrow">Zonas y tarifas</p>
+                    <h2>Conocé las zonas y tarifas de reparto.</h2>
+                    <p class="section-lead">Seleccioná una localidad en el mapa y descubrí cuánto se paga por paquete.</p>
+                </header>
 
+                <div class="mapa" data-mapa>
+                    <aside class="mapa-panel">
+                        <div class="mapa-filtros" role="group" aria-label="Filtrar por región">
+                            <button type="button" class="chip is-active" data-region="todas" aria-pressed="true">Todas</button>
+                            <button type="button" class="chip" data-region="caba" aria-pressed="false">CABA</button>
+                            <button type="button" class="chip" data-region="norte" aria-pressed="false">Norte</button>
+                            <button type="button" class="chip" data-region="oeste" aria-pressed="false">Oeste</button>
+                            <button type="button" class="chip" data-region="sur" aria-pressed="false">Sur</button>
+                        </div>
 
-    <!-- Cierre + CTA -->
-    <section class="py-20 bg-white text-center">
-        <div class="max-w-4xl mx-auto px-4">
-            <h2 class="text-4xl font-extrabold text-gray-900 mb-6">¿Te interesa trabajar con nosotros?</h2>
-            <p class="text-xl text-gray-600 mb-10">Para continuar con el proceso, completá el formulario de registro de asistencia.</p>
-<a href="#registro"
-   onclick="fbq('trackCustom', 'ClickFormularioTransportistas');"
-   class="inline-flex items-center justify-center px-10 py-5 border border-transparent text-xl font-bold rounded-full text-white bg-fixy-blue hover:bg-sky-600 shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all">
-    Completar registro
-    <!--
-        <path
-            d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
-    -->
-</a>
-        </div>
-    </section>
+                        <div class="mapa-info" aria-live="polite">
+                            <div class="mapa-info-empty" data-info-empty>
+                                <p>Pasá el cursor o tocá una localidad en el mapa para ver la tarifa por paquete.</p>
+                            </div>
+                            <div class="mapa-info-zone" data-info-zone hidden>
+                                <p class="mapa-info-region" data-info-region></p>
+                                <p class="mapa-info-name" data-info-name></p>
+                                <p class="mapa-info-price"><strong data-info-price></strong> <span>por paquete</span></p>
+                                <p class="mapa-info-note" data-info-note hidden></p>
+                            </div>
+                        </div>
 
+                        <div class="mapa-leyenda">
+                            <p class="mapa-leyenda-title">Tarifa por paquete</p>
+                            <ul data-leyenda></ul>
+                        </div>
+                    </aside>
 
-    <!-- Qué Hacemos -->
-    <section id="que-hacemos" class="py-16 bg-fixy-paper">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
-                <div>
-                    <h2 class="text-base text-fixy-blue font-semibold tracking-wide uppercase">Servicios</h2>
-                    <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl mb-6">
-                        Nuestra Operatoria
-                    </p>
-                    <p class="text-lg text-gray-600 mb-6">
-                        Realizamos entregas de última milla para e-commerce, con alto volumen diario de envíos y una
-                        operatoria basada principalmente en contra reembolso.
-                    </p>
-                    <div class="bg-white p-6 rounded-2xl shadow-sm mb-6">
-                        <h4 class="font-bold text-gray-800 mb-2">Esto implica:</h4>
-                        <ul class="space-y-2">
-                            <li class="flex items-start">
-                                <svg class="h-6 w-6 text-fixy-blue mr-2" fill="none" viewBox="0 0 24 24"
-                                    stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                <span>Entregas reales con contacto con destinatarios.</span>
-                            </li>
-                            <li class="flex items-start">
-                                <svg class="h-6 w-6 text-fixy-blue mr-2" fill="none" viewBox="0 0 24 24"
-                                    stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                <span>Manejo responsable del efectivo.</span>
-                            </li>
-                            <li class="flex items-start">
-                                <svg class="h-6 w-6 text-fixy-blue mr-2" fill="none" viewBox="0 0 24 24"
-                                    stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                <span>Rendición diaria en depósito.</span>
-                            </li>
+                    <div class="mapa-stage">
+                        <svg class="mapa-svg" role="group" aria-label="Mapa de zonas de reparto de Fixy en CABA y Gran Buenos Aires" data-mapa-svg></svg>
+                        <div class="mapa-tooltip" data-tooltip hidden></div>
+                        <div class="mapa-controles">
+                            <button type="button" data-zoom="in" aria-label="Acercar"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                            <button type="button" data-zoom="out" aria-label="Alejar"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                            <button type="button" data-zoom="reset" aria-label="Restablecer vista"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button>
+                        </div>
+                        <p class="mapa-hint">Usá + y − para acercar. En el celular, pellizcá con dos dedos.</p>
+                        <noscript><img src="./Mapa2026.png" alt="Mapa de zonas y tarifas de Fixy" class="mapa-fallback"></noscript>
+                    </div>
+                </div>
+                <p class="fine-print">La disponibilidad de zonas y cupos puede variar.</p>
+            </div>
+        </section>
+
+        <!-- 05 · Así funciona tu jornada -->
+        <section id="como-funciona" class="section jornada">
+            <div class="container">
+                <header class="section-head">
+                    <p class="eyebrow">Así sería tu día con Fixy</p>
+                    <h2>Así funciona tu jornada.</h2>
+                </header>
+
+                <ol class="etapas">
+                    <li class="etapa" data-reveal>
+                        <figure class="etapa-media">
+                            <img src="img/web/etapa-1-carga-560.webp" srcset="img/web/etapa-1-carga-560.webp 560w, img/web/etapa-1-carga-960.webp 960w"
+                                sizes="(min-width: 960px) 33vw, 100vw" width="960" height="540" loading="lazy"
+                                alt="Transportista cargando cajas en el depósito de Fixy">
+                        </figure>
+                        <div class="etapa-body">
+                            <p class="etapa-num"><span>01</span> Mañana</p>
+                            <h3>Cargás en el depósito</h3>
+                            <ul>
+                                <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Horarios de carga entre las 5:30 y las 11:00 h.</li>
+                                <li><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Las zonas más lejanas salen más temprano.</li>
+                                <li><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg>Tiempo promedio de carga: 30 minutos.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="etapa" data-reveal>
+                        <figure class="etapa-media">
+                            <img src="img/web/etapa-2-reparto-560.webp" srcset="img/web/etapa-2-reparto-560.webp 560w, img/web/etapa-2-reparto-960.webp 960w"
+                                sizes="(min-width: 960px) 33vw, 100vw" width="960" height="540" loading="lazy"
+                                alt="Transportista de Fixy revisando un pedido en su celular antes de entregarlo">
+                        </figure>
+                        <div class="etapa-body">
+                            <p class="etapa-num"><span>02</span> Recorrido</p>
+                            <h3>Repartís en una zona asignada</h3>
+                            <ul>
+                                <li><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg>Entre 30 y 60 envíos diarios en promedio.</li>
+                                <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Recorridos organizados mediante una app.</li>
+                                <li><svg class="icon" aria-hidden="true"><use href="#i-cash"/></svg>Cobro al destinatario cuando corresponde.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="etapa" data-reveal>
+                        <figure class="etapa-media">
+                            <img src="img/web/etapa-3-deposito-560.webp" srcset="img/web/etapa-3-deposito-560.webp 560w, img/web/etapa-3-deposito-960.webp 960w"
+                                sizes="(min-width: 960px) 33vw, 100vw" width="960" height="720" loading="lazy"
+                                alt="Utilitario con las puertas abiertas frente al depósito de Fixy Logística">
+                        </figure>
+                        <div class="etapa-body">
+                            <p class="etapa-num"><span>03</span> Cierre</p>
+                            <h3>Volvés al depósito</h3>
+                            <ul>
+                                <li><svg class="icon" aria-hidden="true"><use href="#i-warehouse"/></svg>Al finalizar el recorrido regresás al depósito.</li>
+                                <li><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Realizás la rendición diaria correspondiente.</li>
+                            </ul>
+                        </div>
+                    </li>
+                </ol>
+
+                <div class="cobro" data-reveal>
+                    <div class="cobro-intro">
+                        <h3>Importante: la mayoría de los envíos son contra reembolso</h3>
+                        <p>El 95&nbsp;% de los envíos se cobran al entregarlos. Por eso, parte de tu tarea es cobrarle al destinatario, manejar el efectivo con responsabilidad y rendirlo en el depósito al final del día.</p>
+                    </div>
+                    <div class="cobro-cols">
+                        <div>
+                            <p class="cobro-label">Lo que cobrás al destinatario</p>
+                            <p>Es el valor del producto. No es tu pago: lo rendís completo en el depósito.</p>
+                        </div>
+                        <div>
+                            <p class="cobro-label is-sun">Lo que cobrás vos</p>
+                            <p>Una tarifa por cada paquete entregado, según la zona, con pagos semanales o quincenales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06 · Requisitos -->
+        <section id="requisitos" class="section requisitos">
+            <div class="container">
+                <div class="req-card">
+                    <div class="req-top">
+                        <h2 class="req-title">Requisitos para sumarte</h2>
+                        <ul class="vehiculos" aria-label="Vehículos admitidos">
+                            <li><img src="img/web/vehiculo-auto-480.webp" width="480" height="280" loading="lazy" alt=""><span>Auto</span></li>
+                            <li><img src="img/web/vehiculo-moto-480.webp" width="480" height="340" loading="lazy" alt=""><span>Moto</span></li>
+                            <li><img src="img/web/vehiculo-utilitario-480.webp" width="480" height="308" loading="lazy" alt=""><span>Partner</span></li>
+                            <li><img src="img/web/vehiculo-utilitario-480.webp" width="480" height="308" loading="lazy" alt="" class="is-flipped"><span>Utilitario</span></li>
                         </ul>
                     </div>
+                    <ul class="req-checks" aria-label="Documentación para incorporarte">
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Seguro<br>al día</span></li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>VTV<br>vigente</span></li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Registro<br>al día</span></li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Cédula</span></li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>DNI</span></li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Servicio a<br>nombre del titular</span></li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>App<br>Mi Argentina</span></li>
+                    </ul>
+                    <p class="req-note">La documentación se solicita de forma digital durante el proceso de incorporación. Para venir a la charla no necesitás turno previo.</p>
                 </div>
-                <div>
-                    <div class="bg-white p-8 rounded-2xl shadow-lg border-l-4 border-fixy-yellow">
-                        <h3 class="text-xl font-bold text-gray-900 mb-4">Modalidad de cobro de los envíos:</h3>
-                        <div class="space-y-4">
-                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                                <span class="font-medium">Contra reembolso</span>
-                                <span class="font-bold text-fixy-blue">95%</span>
-                            </div>
-                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                                <span class="font-medium">Pago anticipado</span>
-                                <span class="font-bold text-fixy-blue">5%</span>
-                            </div>
-                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg opacity-75">
-                                <span class="font-medium">FixyPay (QR)</span>
-                                <span
-                                    class="text-xs uppercase bg-fixy-yellow text-white px-2 py-1 rounded">Próximamente</span>
-                            </div>
+            </div>
+        </section>
+
+        <!-- 07 · Prueba social (preparada, oculta hasta contar con material auténtico) -->
+        <section id="testimonios" class="section testimonios" hidden data-modulo="prueba-social">
+            <!--
+                Mostrar esta sección solo con material real y autorizado
+                (fotos o videos de transportistas de Fixy, testimonios con consentimiento).
+                Para activarla: quitar el atributo "hidden" y completar las tarjetas.
+                <div class="container">
+                    <header class="section-head"><h2>Lo cuentan quienes ya reparten con Fixy.</h2></header>
+                    <div class="testimonios-grid">
+                        <figure class="testimonio">
+                            <video src="" poster="" controls preload="none"></video>
+                            <figcaption>Nombre · Zona · Vehículo</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            -->
+        </section>
+
+        <!-- 08 · Charlas informativas + 09 · Ubicación -->
+        <section id="charlas" class="section charlas">
+            <div class="container charlas-grid">
+                <div class="charlas-copy">
+                    <h2>¿Listo para empezar?<br><span class="accent">Te esperamos.</span></h2>
+                    <p class="charlas-lead">Vení a nuestra capacitación, conocé la operatoria y avanzá con los pasos necesarios para comenzar a repartir.</p>
+                    <div class="horarios-list" role="group" aria-label="Horarios de las charlas. Elegí uno para registrarte">
+                        <a href="#registro" class="horario" data-horario="11:00" data-cta="charlas-horario"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>11:00 hs</a>
+                        <a href="#registro" class="horario" data-horario="14:00" data-cta="charlas-horario"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>14:00 hs</a>
+                        <a href="#registro" class="horario" data-horario="17:00" data-cta="charlas-horario"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>17:00 hs</a>
+                    </div>
+                    <address class="charlas-dir">
+                        <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+                        <span>Fernández 1957,<br>Parque Avellaneda, CABA.</span>
+                    </address>
+                    <ul class="charlas-meta">
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Lunes a viernes,<br>excepto feriados</span></li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span>Sin turno previo</span></li>
+                    </ul>
+                    <p class="charlas-note">Tolerancia de 5 minutos. Si la charla ya empezó, podés sumarte en cualquiera de los horarios siguientes.</p>
+                </div>
+
+                <div class="charlas-mapa" id="ubicacion">
+                    <iframe title="Mapa de ubicación del depósito de Fixy en Fernández 1957, Parque Avellaneda"
+                        src="https://www.google.com/maps?q=-34.6543345,-58.4662533&amp;z=16&amp;hl=es&amp;output=embed"
+                        loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    <div class="mapa-card">
+                        <strong>Fixy Logística</strong>
+                        <span>Fernández 1957</span>
+                        <span>Parque Avellaneda, CABA</span>
+                        <div class="mapa-card-actions">
+                            <a data-como-llegar="ubicacion" target="_blank" rel="noopener"
+                                href="https://www.google.com/maps/dir/?api=1&amp;destination=-34.6543345,-58.4662533">
+                                <svg class="icon" aria-hidden="true"><use href="#i-nav"/></svg>Cómo llegar</a>
+                            <button type="button" data-copiar-direccion="ubicacion">
+                                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar dirección</span></button>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Operador Logístico -->
-    <section class="py-6 bg-gray-50 text-sm">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-lg font-bold text-gray-900 mb-3">Operador Logístico (Informativo)</h2>
-            <div class="bg-white px-6 py-5 md:px-10 md:py-8 rounded-xl shadow-sm border border-gray-200">
-                <p class="text-gray-600 mb-2">
-                    En caso de que tengas interés en trabajar con nosotros como Operador Logístico, enviá un correo a:
-                </p>
-                <a href="mailto:recursos.humanos@fixy.com.ar"
-                    class="text-lg font-bold text-fixy-blue hover:underline mb-3 block">
-                    recursos.humanos@fixy.com.ar
-                </a>
-                <div class="md:flex md:items-center md:justify-center md:gap-8">
-                    <p class="text-gray-600 mb-2 md:mb-0 font-medium">Incluyendo:</p>
-                    <ul class="text-gray-600 inline-block text-left mb-3 md:mb-0 list-disc pl-5 space-y-1">
-                        <li>Remuneración pretendida.</li>
-                        <li>CV actualizado.</li>
-                    </ul>
-                    <p class="text-gray-900 font-bold">Gracias.</p>
+        <!-- 10 · Registro de asistencia -->
+        <section id="registro" class="section registro">
+            <div class="container registro-grid">
+                <div class="registro-copy">
+                    <h2 class="registro-title">
+                        <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+                        Registrá tu asistencia
+                    </h2>
+                    <p>Completá tus datos y confirmá que vas a participar de una charla informativa. Es rápida, no genera compromiso y te ayuda a resolver todas tus dudas.</p>
+                    <p class="registro-lugar">
+                        <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+                        <span>Fernández 1957, Parque Avellaneda, CABA ·
+                        <a data-como-llegar="registro" target="_blank" rel="noopener"
+                            href="https://www.google.com/maps/dir/?api=1&amp;destination=-34.6543345,-58.4662533">Cómo llegar</a></span>
+                    </p>
+                </div>
+
+                <div class="registro-card">
+                    <form id="registroForm" class="form" novalidate>
+                        <div class="form-field">
+                            <label for="full-name">Nombre y apellido <span class="req" aria-hidden="true">*</span></label>
+                            <input type="text" id="full-name" name="nombre_apellido" placeholder="Ej.: Juan Pérez" autocomplete="name" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="whatsapp-phone">WhatsApp <span class="req" aria-hidden="true">*</span></label>
+                            <div class="input-ico is-wa">
+                                <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+                                <input type="tel" id="whatsapp-phone" name="whatsapp" inputmode="numeric" autocomplete="tel"
+                                    placeholder="11 1234-5678" required aria-describedby="whatsapp-phone-error">
+                            </div>
+                            <p id="whatsapp-phone-error" class="form-error" aria-live="polite"></p>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="attendance-date">Día de la charla <span class="req" aria-hidden="true">*</span></label>
+                            <div class="input-ico">
+                                <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+                                <select id="attendance-date" name="dia_asistencia" required aria-describedby="attendance-date-error">
+                                    <option value="">Seleccionar día</option>
+                                </select>
+                            </div>
+                            <p id="attendance-date-error" class="form-error" aria-live="polite"></p>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="attendance-time">Horario <span class="req" aria-hidden="true">*</span></label>
+                            <div class="input-ico">
+                                <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+                                <select id="attendance-time" name="horario_asistencia" required>
+                                    <option value="">Seleccionar horario</option>
+                                    <option value="11:00">11:00 hs</option>
+                                    <option value="14:00">14:00 hs</option>
+                                    <option value="17:00">17:00 hs</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="residence-zone">¿De qué zona sos? <span class="req" aria-hidden="true">*</span></label>
+                            <div class="input-ico">
+                                <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+                                <select id="residence-zone" name="zona" required>
+                                    <option value="">Seleccionar zona</option>
+                                    <option value="CABA">CABA</option>
+                                    <option value="Almirante Brown">Almirante Brown</option>
+                                    <option value="Avellaneda">Avellaneda</option>
+                                    <option value="Berazategui">Berazategui</option>
+                                    <option value="Berisso">Berisso</option>
+                                    <option value="Campana">Campana</option>
+                                    <option value="Cañuelas">Cañuelas</option>
+                                    <option value="Coronel Brandsen">Coronel Brandsen</option>
+                                    <option value="Ensenada">Ensenada</option>
+                                    <option value="Escobar">Escobar</option>
+                                    <option value="Esteban Echeverría">Esteban Echeverría</option>
+                                    <option value="Exaltación de la Cruz">Exaltación de la Cruz</option>
+                                    <option value="Ezeiza">Ezeiza</option>
+                                    <option value="Florencio Varela">Florencio Varela</option>
+                                    <option value="General Las Heras">General Las Heras</option>
+                                    <option value="General Rodríguez">General Rodríguez</option>
+                                    <option value="Hurlingham">Hurlingham</option>
+                                    <option value="Ituzaingó">Ituzaingó</option>
+                                    <option value="José C. Paz">José C. Paz</option>
+                                    <option value="La Matanza">La Matanza</option>
+                                    <option value="La Plata">La Plata</option>
+                                    <option value="Lanús">Lanús</option>
+                                    <option value="Lomas de Zamora">Lomas de Zamora</option>
+                                    <option value="Luján">Luján</option>
+                                    <option value="Malvinas Argentinas">Malvinas Argentinas</option>
+                                    <option value="Marcos Paz">Marcos Paz</option>
+                                    <option value="Merlo">Merlo</option>
+                                    <option value="Moreno">Moreno</option>
+                                    <option value="Morón">Morón</option>
+                                    <option value="Pilar">Pilar</option>
+                                    <option value="Presidente Perón">Presidente Perón</option>
+                                    <option value="Quilmes">Quilmes</option>
+                                    <option value="San Fernando">San Fernando</option>
+                                    <option value="San Isidro">San Isidro</option>
+                                    <option value="San Martín">San Martín</option>
+                                    <option value="San Miguel">San Miguel</option>
+                                    <option value="San Vicente">San Vicente</option>
+                                    <option value="Tigre">Tigre</option>
+                                    <option value="Tres de Febrero">Tres de Febrero</option>
+                                    <option value="Vicente López">Vicente López</option>
+                                    <option value="Zárate">Zárate</option>
+                                    <option value="Otra zona">Otra zona</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="vehicle-type">Tipo de vehículo <span class="req" aria-hidden="true">*</span></label>
+                            <div class="input-ico">
+                                <svg class="icon" aria-hidden="true"><use href="#i-car"/></svg>
+                                <select id="vehicle-type" name="tipo_vehiculo" required>
+                                    <option value="">Seleccionar vehículo</option>
+                                    <option value="Moto">Moto</option>
+                                    <option value="Auto">Auto</option>
+                                    <option value="Utilitario">Utilitario</option>
+                                    <option value="Partner">Partner</option>
+                                    <option value="Otro">Otro</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="form-submit-btn">Registrar asistencia</button>
+                            <p id="formMessage" class="form-success" role="status" aria-live="polite"></p>
+                            <a id="whatsappFallback" class="whatsapp-fallback-btn hidden" href="https://wa.link/z41rr9"
+                                target="_blank" rel="noopener">Abrir WhatsApp</a>
+                        </div>
+                    </form>
+
+                    <!-- 11 · Confirmación (se muestra solo tras un envío exitoso) -->
+                    <div class="confirmacion" id="confirmacion" hidden tabindex="-1" aria-labelledby="confirmacion-title">
+                        <div class="confirmacion-badge" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></div>
+                        <h3 id="confirmacion-title">¡Te esperamos en Fixy!</h3>
+                        <p class="confirmacion-saludo" data-conf-saludo></p>
+                        <dl class="confirmacion-datos">
+                            <div><dt>Día</dt><dd data-conf-fecha></dd></div>
+                            <div><dt>Horario</dt><dd data-conf-hora></dd></div>
+                            <div><dt>Dirección</dt><dd>Fernández 1957, Parque Avellaneda, CABA. CP 1407.</dd></div>
+                        </dl>
+                        <div class="confirmacion-actions">
+                            <a class="btn btn-sky" data-como-llegar="confirmacion" target="_blank" rel="noopener"
+                                href="https://www.google.com/maps/dir/?api=1&amp;destination=-34.6543345,-58.4662533">
+                                <svg class="icon" aria-hidden="true"><use href="#i-nav"/></svg> Cómo llegar
+                            </a>
+                            <div class="cal-menu">
+                                <button type="button" class="btn btn-ghost" data-cal-toggle aria-expanded="false" aria-controls="cal-opciones">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Agregar a mi calendario
+                                </button>
+                                <div class="cal-opciones" id="cal-opciones" hidden>
+                                    <a href="#" target="_blank" rel="noopener" data-cal="google">Google Calendar</a>
+                                    <a href="#" data-cal="ics">Apple / Outlook (.ics)</a>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-ghost" data-copiar-direccion="confirmacion">
+                                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> <span>Copiar dirección</span>
+                            </button>
+                        </div>
+                        <p class="confirmacion-nota">No necesitás esperar ninguna confirmación para venir. Llegá unos minutos antes: la tolerancia es de 5 minutos.</p>
+                        <p class="confirmacion-wa" data-conf-wa>Te abrimos WhatsApp para completar tu registro. Si no se abrió, <a href="https://wa.link/z41rr9" target="_blank" rel="noopener">tocá acá</a>.</p>
+                        <button type="button" class="link-quiet" data-conf-volver>Registrar a otra persona</button>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Footer -->
-    <footer class="bg-gray-900 text-gray-400 py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
-            <div class="mb-6 md:mb-0">
-                <img src="./Logo.png" alt="Fixy" class="h-8 w-auto opacity-80 brightness-0 invert">
+        <!-- 12 · Preguntas frecuentes -->
+        <section id="preguntas" class="section faq">
+            <div class="container faq-grid">
+                <header class="section-head">
+                    <p class="eyebrow">Preguntas frecuentes</p>
+                    <h2>Lo que más nos preguntan.</h2>
+                    <p class="section-lead">Si te queda alguna duda, la resolvemos en la charla.</p>
+                </header>
+                <div class="faq-list">
+                    <details>
+                        <summary>¿Necesito sacar turno para asistir?</summary>
+                        <p>No. No necesitás turno previo ni confirmación para asistir. Igual te pedimos que completes el registro: nos ayuda a organizar mejor las charlas.</p>
+                    </details>
+                    <details>
+                        <summary>¿En qué zonas realiza entregas Fixy?</summary>
+                        <p>En CABA y en partidos de Zona Norte, Oeste y Sur del Gran Buenos Aires. Podés ver cada localidad en el <a href="#zonas">mapa de zonas</a>. La disponibilidad de zonas y cupos puede variar.</p>
+                    </details>
+                    <details>
+                        <summary>¿Cuánto se paga por paquete?</summary>
+                        <p>Entre <span data-rango="desde">$2.255</span> y <span data-rango="hasta">$4.538</span> por paquete entregado, según la zona. Los pagos son semanales o quincenales.</p>
+                    </details>
+                    <details>
+                        <summary>¿Qué vehículos se aceptan?</summary>
+                        <p>Utilitarios, partner, motos o autos.</p>
+                    </details>
+                    <details>
+                        <summary>¿Cómo son los recorridos?</summary>
+                        <p>Son zonificados: trabajás dentro de una zona específica y los recorridos se asignan mediante una app, que además envía notificaciones automáticas al destinatario. En promedio se entregan entre 30 y 60 envíos por día, según el volumen y la capacidad de cada transportista.</p>
+                    </details>
+                    <details>
+                        <summary>¿Tengo que regresar al depósito?</summary>
+                        <p>Sí. Al finalizar el recorrido volvés al depósito para hacer la rendición diaria. Como la mayoría de los envíos son contra reembolso, ahí rendís el dinero cobrado a los destinatarios.</p>
+                    </details>
+                    <details>
+                        <summary>¿Qué documentación necesito para incorporarme?</summary>
+                        <p>Seguro al día, VTV vigente, registro de conducir vigente, cédula del vehículo (verde o azul) según corresponda, DNI, un servicio a nombre del titular que coincida con su domicilio y la app Mi Argentina instalada. Todo se solicita de forma digital durante la incorporación.</p>
+                    </details>
+                    <details>
+                        <summary>¿Qué pasa si llego tarde a la charla?</summary>
+                        <p>La tolerancia es de 5 minutos. Si la charla ya comenzó, podés asistir a cualquiera de los horarios siguientes del mismo día (11:00, 14:00 y 17:00 h). No hay charlas en otros horarios.</p>
+                    </details>
+                </div>
             </div>
-            <div class="text-sm text-center md:text-right">
-                <p class="mb-2">“Fixy es operador logístico. La disponibilidad de zonas y cupos puede variar.”</p>
-                <p>&copy; 2024 Fixy Logística. Todos los derechos reservados.</p>
+        </section>
+
+    </main>
+
+    <!-- 13 · Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <img src="./Logo.png" alt="Fixy Logística" width="606" height="188" loading="lazy" class="footer-logo">
+            <nav class="footer-nav" aria-label="Secciones">
+                <a href="#como-funciona">Cómo funciona</a>
+                <a href="#zonas">Zonas y tarifas</a>
+                <a href="#requisitos">Requisitos</a>
+                <a href="#charlas">Charlas</a>
+                <a href="#preguntas">Preguntas frecuentes</a>
+            </nav>
+            <div class="footer-legal">
+                <p>Fixy es operador logístico. La disponibilidad de zonas y cupos puede variar.</p>
+                <p>Fernández 1957, Parque Avellaneda, CABA. CP 1407.</p>
+                <p>&copy; <span data-year>2026</span> Fixy Logística. Todos los derechos reservados.</p>
             </div>
         </div>
     </footer>
+
+    <!-- CTA fijo en mobile -->
+    <div class="sticky-cta" data-sticky-cta aria-hidden="true">
+        <a href="#registro" class="btn btn-sun btn-block" data-cta="sticky-mobile" tabindex="-1">
+            Elegí cuándo venir
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+    </div>
 
     <a class="floating-whatsapp" href="https://wa.link/cz4aa7" target="_blank" rel="noopener"
         aria-label="Contactar por WhatsApp">
@@ -666,37 +632,10 @@
         </svg>
     </a>
 
-    <!-- Map Modal -->
-    <div id="map-modal"
-        class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 transform scale-95 transition-transform duration-300"
-            id="map-modal-content">
-            <h3 class="text-lg font-bold text-gray-900 mb-2">Valor por paquete entregado</h3>
-            <p class="text-4xl font-extrabold text-fixy-blue mb-2" id="modal-price">$0</p>
-            <p class="text-sm text-gray-500 mb-6" id="modal-info">Los valores dependen de la zona asignada.</p>
-            <button id="close-modal"
-                class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold py-3 rounded-lg transition-colors">
-                Entendido
-            </button>
-        </div>
-    </div>
-
-    <script src="script.js?v=2"></script>
+    <script src="data/tarifas.js?v=1" defer></script>
+    <script src="data/zonas-geo.js?v=1" defer></script>
+    <script src="map.js?v=1" defer></script>
+    <script src="script.js?v=3" defer></script>
 </body>
 
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
