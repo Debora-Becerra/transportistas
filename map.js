@@ -78,8 +78,18 @@
         t.setAttribute('x', z.label[0]);
         t.setAttribute('y', z.label[1]);
         t.setAttribute('class', `zona-label ${isDarkLevel(z.nivel) ? 'on-dark' : 'on-light'}`);
-        t.textContent = z.nombre.replace(/\s*\(sector (\w+)\)/, ' ($1)').replace('La Matanza (', 'La Matanza (');
-        if (z.id.indexOf('la-matanza') === 0) t.textContent = 'La Matanza';
+        // dos líneas: nombre y valor por paquete (como en el mapa original, los valores quedan a la vista)
+        const tName = document.createElementNS(SVG_NS, 'tspan');
+        tName.setAttribute('x', z.label[0]);
+        tName.setAttribute('dy', '-0.58em');
+        tName.textContent = z.id.indexOf('la-matanza') === 0 ? 'La Matanza' : z.nombre;
+        const tPrice = document.createElementNS(SVG_NS, 'tspan');
+        tPrice.setAttribute('x', z.label[0]);
+        tPrice.setAttribute('dy', '1.22em');
+        tPrice.setAttribute('class', 'zona-precio');
+        tPrice.textContent = money(z.monto);
+        t.append(tName, tPrice);
+        z.labelName = tName.textContent;
         gLabels.appendChild(t);
         z.text = t;
     });
@@ -96,6 +106,7 @@
     const pinRing = gPin.querySelector('.pin-ring');
     const pinDot = gPin.querySelector('.pin-dot');
     const pinText = gPin.querySelector('text');
+    const depZona = byId['caba'] || null;
 
     // ---------------------------------------------------------------- Vista
     function pxPerUnit() {
@@ -116,9 +127,12 @@
         gLabels.style.strokeWidth = (3 / k).toFixed(2);
         zonas.forEach(z => {
             const avail = z.r * 2 * k;
-            const needed = Math.min(z.text.textContent.length * 7.2, 150);
-            z.text.classList.toggle('is-hidden', avail < Math.max(needed * 0.95, 40));
+            const needed = Math.min(z.labelName.length * 7.2, 150);
+            z.text.classList.toggle('is-hidden', avail < Math.max(needed * 0.95, 44));
         });
+
+        // el rótulo de la zona del depósito se corre hacia arriba para que el pin no tape el valor
+        if (depZona) depZona.text.setAttribute('y', (depZona.label[1] - 15 / k).toFixed(2));
 
         pinRing.setAttribute('r', (11 / k).toFixed(2));
         pinDot.setAttribute('r', (6 / k).toFixed(2));
@@ -222,8 +236,9 @@
         track('mapa_interaccion', { tipo: tipo });
     }
 
-    const infoEmpty = root.querySelector('[data-info-empty]');
-    const infoZone = root.querySelector('[data-info-zone]');
+    const result = root.querySelector('[data-result]');
+    const infoEmpty = root.querySelector('[data-result-default]');
+    const infoZone = root.querySelector('[data-result-zone]');
     const infoRegion = root.querySelector('[data-info-region]');
     const infoName = root.querySelector('[data-info-name]');
     const infoPrice = root.querySelector('[data-info-price]');
@@ -267,7 +282,10 @@
         } else {
             infoNote.hidden = true;
         }
-        // reiniciar animación del panel
+        result.dataset.nivel = z.nivel;
+        result.classList.add('has-zone');
+        markLegend();
+        // reiniciar animación del resultado
         infoZone.style.animation = 'none'; void infoZone.offsetWidth; infoZone.style.animation = '';
 
         if (opts.zoom) setView(fitBox(z.bbox, 0.6), true); else applyView();
@@ -285,29 +303,22 @@
         gOutline.innerHTML = '';
         infoZone.hidden = true;
         infoEmpty.hidden = false;
+        delete result.dataset.nivel;
+        result.classList.remove('has-zone');
+        markLegend();
         positionTooltip();
     }
 
-    // Etiqueta flotante: la zona bajo el cursor tiene prioridad; si no, la seleccionada.
+    // Etiqueta flotante: solo al pasar el cursor (la zona elegida se muestra en la tarjeta de resultado).
     let hovered = null;
     let hoverPos = null;
 
     function positionTooltip() {
-        const z = hovered || selected;
-        if (!z) { tooltip.hidden = true; return; }
-        const k = pxPerUnit();
-        const r = svg.getBoundingClientRect();
+        const z = hovered;
+        if (!z || !hoverPos) { tooltip.hidden = true; return; }
         const s = stage.getBoundingClientRect();
-        let px, py;
-        if (hovered && hoverPos) {
-            px = hoverPos.x - s.left;
-            py = hoverPos.y - s.top - 6;
-        } else {
-            // desplazamiento por preserveAspectRatio (centrado)
-            const offX = (r.width - view.w * k) / 2, offY = (r.height - view.h * k) / 2;
-            px = (z.label[0] - view.x) * k + offX + (r.left - s.left);
-            py = (z.label[1] - view.y) * k + offY + (r.top - s.top);
-        }
+        const px = hoverPos.x - s.left;
+        const py = hoverPos.y - s.top - 6;
         if (px < 0 || py < 0 || px > s.width || py > s.height) { tooltip.hidden = true; return; }
         tooltip.innerHTML = `<strong></strong><span></span> por paquete`;
         tooltip.querySelector('strong').textContent = z.nombre;
@@ -363,7 +374,7 @@
         b.type = 'button';
         b.dataset.level = n.id;
         b.setAttribute('aria-pressed', 'false');
-        b.innerHTML = `<span class="swatch" style="background:var(--lvl-${niveles[n.id].index + 1})"></span><span>${money(n.monto)}</span>`;
+        b.innerHTML = `<span class="swatch" style="background:var(--lvl-${niveles[n.id].index + 1})"></span><span class="escala-monto">${money(n.monto)}</span>`;
         b.setAttribute('aria-label', `Resaltar zonas de ${money(n.monto)} por paquete`);
         b.addEventListener('click', () => {
             setLevel(level === n.id ? null : n.id);
@@ -376,7 +387,17 @@
         level = l;
         legend.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.level === l)));
         applyDim();
+        markLegend();
     }
+    // La escala marca el valor de la zona elegida (o el filtrado desde la escala)
+    function markLegend() {
+        const cur = selected ? selected.nivel : level;
+        legend.classList.toggle('has-current', !!cur);
+        legend.querySelectorAll('button').forEach(b => b.classList.toggle('is-current', b.dataset.level === cur));
+    }
+    const montos = data.niveles.map(n => n.monto);
+    root.querySelector('[data-result-range]').innerHTML =
+        `<strong>${money(Math.min.apply(null, montos))}</strong> a <strong>${money(Math.max.apply(null, montos))}</strong> <span>según la zona</span>`;
 
     // ---------------------------------------------------------------- Controles
     root.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => {

@@ -88,7 +88,7 @@
                 <a href="#requisitos">Requisitos</a>
                 <a href="#charlas">Charlas informativas</a>
             </nav>
-            <a href="#registro" class="btn btn-sun btn-sm header-cta" data-cta="header">Registrar asistencia</a>
+            <a href="#registro" class="btn btn-sun btn-sm header-cta" data-cta="header">Registrarme</a>
             <button id="mobile-menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
                 <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
             </button>
@@ -102,7 +102,7 @@
             <div class="container hero-grid">
                 <div class="hero-copy">
                     <p class="eyebrow">Sumate como transportista</p>
-                    <h1>Tenés el vehículo.<br><span class="accent">Nosotros, los envíos.</span></h1>
+                    <h1>¡Sumate a Fixy!<br><span class="accent">Hacé entregas con tu vehículo.</span></h1>
                     <p class="lead">Generá ingresos realizando entregas con tu auto, moto o utilitario. Conocé nuestras tarifas, zonas de reparto y modalidad de trabajo.</p>
                     <ul class="hero-benefits">
                         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Tarifas por paquete</li>
@@ -111,7 +111,7 @@
                     </ul>
                     <div class="hero-actions">
                         <a href="#registro" class="btn btn-sun btn-lg" data-cta="hero">
-                            Quiero asistir a una charla
+                            Quiero sumarme
                             <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
                         </a>
                         <a href="#zonas" class="link-quiet">Ver zonas y tarifas</a>
@@ -169,8 +169,7 @@
             <div class="container">
                 <header class="section-head">
                     <p class="eyebrow">Zonas y tarifas</p>
-                    <h2>Conocé las zonas y tarifas de reparto.</h2>
-                    <p class="section-lead">Seleccioná una localidad en el mapa y descubrí cuánto se paga por paquete.</p>
+                    <h2>Consultá el valor por paquete según la zona.</h2>
                 </header>
 
                 <div class="mapa" data-mapa>
@@ -183,21 +182,22 @@
                             <button type="button" class="chip" data-region="sur" aria-pressed="false">Sur</button>
                         </div>
 
-                        <div class="mapa-info" aria-live="polite">
-                            <div class="mapa-info-empty" data-info-empty>
-                                <p>Pasá el cursor o tocá una localidad en el mapa para ver la tarifa por paquete.</p>
+                        <div class="mapa-result" data-result>
+                            <div class="mapa-result-body" aria-live="polite">
+                                <div data-result-default>
+                                    <p class="mapa-result-kicker">Valor por paquete</p>
+                                    <p class="mapa-result-range" data-result-range></p>
+                                </div>
+                                <div class="mapa-result-zone" data-result-zone hidden>
+                                    <p class="mapa-result-kicker" data-info-region></p>
+                                    <div class="mapa-result-row">
+                                        <p class="mapa-result-name" data-info-name></p>
+                                        <p class="mapa-result-price"><strong data-info-price></strong><span>por paquete</span></p>
+                                    </div>
+                                    <p class="mapa-result-note" data-info-note hidden></p>
+                                </div>
                             </div>
-                            <div class="mapa-info-zone" data-info-zone hidden>
-                                <p class="mapa-info-region" data-info-region></p>
-                                <p class="mapa-info-name" data-info-name></p>
-                                <p class="mapa-info-price"><strong data-info-price></strong> <span>por paquete</span></p>
-                                <p class="mapa-info-note" data-info-note hidden></p>
-                            </div>
-                        </div>
-
-                        <div class="mapa-leyenda">
-                            <p class="mapa-leyenda-title">Tarifa por paquete</p>
-                            <ul data-leyenda></ul>
+                            <ul class="mapa-escala" data-leyenda aria-label="Escala de valores por paquete"></ul>
                         </div>
                     </aside>
 
@@ -209,7 +209,6 @@
                             <button type="button" data-zoom="out" aria-label="Alejar"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
                             <button type="button" data-zoom="reset" aria-label="Restablecer vista"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button>
                         </div>
-                        <p class="mapa-hint">Usá + y − para acercar. En el celular, pellizcá con dos dedos.</p>
                         <noscript><img src="./Mapa2026.png" alt="Mapa de zonas y tarifas de Fixy" class="mapa-fallback"></noscript>
                     </div>
                 </div>
@@ -343,39 +342,38 @@
         <section id="charlas" class="section charlas">
             <div class="container charlas-grid">
                 <div class="charlas-copy">
-                    <h2>¿Listo para empezar?<br><span class="accent">Te esperamos.</span></h2>
-                    <p class="charlas-lead">Vení a nuestra capacitación, conocé la operatoria y avanzá con los pasos necesarios para comenzar a repartir.</p>
-                    <div class="horarios-list" role="group" aria-label="Horarios de las charlas. Elegí uno para registrarte">
-                        <a href="#registro" class="horario" data-horario="11:00" data-cta="charlas-horario"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>11:00 hs</a>
-                        <a href="#registro" class="horario" data-horario="14:00" data-cta="charlas-horario"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>14:00 hs</a>
-                        <a href="#registro" class="horario" data-horario="17:00" data-cta="charlas-horario"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>17:00 hs</a>
+                    <h2>¿Listo para empezar?<br><span class="accent">Vení a nuestra capacitación.</span></h2>
+                    <p class="charlas-lead">Conocé cómo trabajamos y avanzá con tu incorporación como transportista.</p>
+
+                    <div class="charlas-bloque">
+                        <h3 class="charlas-bloque-title"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Horarios de capacitación</h3>
+                        <p class="charlas-dias">Lunes a viernes, excepto feriados.</p>
+                        <div class="horarios-list" role="group" aria-label="Horarios de capacitación. Elegí uno para registrarte">
+                            <a href="#registro" class="horario" data-horario="11:00" data-cta="charlas-horario"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span class="horario-num">11:00</span><span class="horario-hs">hs</span></a>
+                            <a href="#registro" class="horario" data-horario="14:00" data-cta="charlas-horario"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span class="horario-num">14:00</span><span class="horario-hs">hs</span></a>
+                            <a href="#registro" class="horario" data-horario="17:00" data-cta="charlas-horario"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span class="horario-num">17:00</span><span class="horario-hs">hs</span></a>
+                        </div>
+                        <p class="charlas-sinturno"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No necesitás turno previo</p>
+                        <p class="charlas-note">Tolerancia de 5 minutos. Si la charla ya empezó, podés sumarte en cualquiera de los horarios siguientes.</p>
                     </div>
-                    <address class="charlas-dir">
-                        <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-                        <span>Fernández 1957,<br>Parque Avellaneda, CABA.</span>
-                    </address>
-                    <ul class="charlas-meta">
-                        <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Lunes a viernes,<br>excepto feriados</span></li>
-                        <li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span>Sin turno previo</span></li>
-                    </ul>
-                    <p class="charlas-note">Tolerancia de 5 minutos. Si la charla ya empezó, podés sumarte en cualquiera de los horarios siguientes.</p>
+
+                    <a href="#registro" class="btn btn-sky btn-lg charlas-cta" data-cta="charlas">Registrarme <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                 </div>
 
-                <div class="charlas-mapa" id="ubicacion">
-                    <iframe title="Mapa de ubicación del depósito de Fixy en Fernández 1957, Parque Avellaneda"
-                        src="https://www.google.com/maps?q=-34.6543345,-58.4662533&amp;z=16&amp;hl=es&amp;output=embed"
-                        loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-                    <div class="mapa-card">
-                        <strong>Fixy Logística</strong>
-                        <span>Fernández 1957</span>
-                        <span>Parque Avellaneda, CABA</span>
-                        <div class="mapa-card-actions">
-                            <a data-como-llegar="ubicacion" target="_blank" rel="noopener"
-                                href="https://www.google.com/maps/dir/?api=1&amp;destination=-34.6543345,-58.4662533">
-                                <svg class="icon" aria-hidden="true"><use href="#i-nav"/></svg>Cómo llegar</a>
-                            <button type="button" data-copiar-direccion="ubicacion">
-                                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar dirección</span></button>
-                        </div>
+                <div class="charlas-donde" id="ubicacion">
+                    <h3 class="charlas-bloque-title"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>¿Dónde?</h3>
+                    <address class="charlas-dir">Fernández 1957, Parque Avellaneda, CABA.</address>
+                    <div class="charlas-acciones">
+                        <a class="btn btn-ghost btn-sm" data-como-llegar="ubicacion" target="_blank" rel="noopener"
+                            href="https://www.google.com/maps/dir/?api=1&amp;destination=-34.6543345,-58.4662533">
+                            <svg class="icon" aria-hidden="true"><use href="#i-nav"/></svg>Cómo llegar</a>
+                        <button type="button" class="btn btn-ghost btn-sm" data-copiar-direccion="ubicacion">
+                            <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar dirección</span></button>
+                    </div>
+                    <div class="charlas-mapa">
+                        <iframe title="Mapa de ubicación del depósito de Fixy en Fernández 1957, Parque Avellaneda"
+                            src="https://www.google.com/maps?q=-34.6543345,-58.4662533&amp;z=16&amp;hl=es&amp;output=embed"
+                            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
                     </div>
                 </div>
             </div>
