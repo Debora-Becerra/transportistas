@@ -426,6 +426,36 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .mapa-result-zone { animation: result-in .28s var(--ease); }
 @keyframes result-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
+/* Aviso "Incorporación inmediata": latido suave para llamar la atención sin molestar */
+.mapa-promo {
+    display: flex; align-items: center; gap: 12px;
+    margin: 0 0 14px; padding: 10px 14px;
+    border-radius: 12px; background: var(--sun); color: var(--ink); text-decoration: none;
+    box-shadow: 0 8px 18px -10px rgba(201, 140, 0, .7);
+    animation: promo-float 3.2s var(--ease) infinite;
+    transition: background-color .2s;
+}
+.mapa-promo:hover { background: #FFC94F; }
+.mapa-promo:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.mapa-promo-dot {
+    position: relative; flex: none; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--ok); box-shadow: 0 0 0 3px rgba(255, 255, 255, .7);
+}
+.mapa-promo-dot::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--ok);
+    animation: promo-ping 1.8s cubic-bezier(0, 0, .2, 1) infinite;
+}
+.mapa-promo-text { display: grid; line-height: 1.2; flex: 1; min-width: 0; }
+.mapa-promo-text strong { font-size: 1rem; font-weight: 800; letter-spacing: -0.01em; }
+.mapa-promo-text span { font-size: .82rem; font-weight: 600; opacity: .8; }
+.mapa-promo .icon { flex: none; width: 20px; height: 20px; transition: transform .2s var(--ease); }
+.mapa-promo:hover .icon { transform: translateX(3px); }
+@keyframes promo-ping { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes promo-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) {
+    .mapa-promo, .mapa-promo-dot::after { animation: none; }
+}
+
 /* Escala de valores (leyenda integrada; cada tramo filtra el mapa) */
 .mapa-escala { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .mapa-escala button {
@@ -448,8 +478,9 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
     .mapa { gap: 0; }
     .mapa-filtros { margin-bottom: 12px; }
     /* mapa + tarjeta entran juntos en pantalla (entre el header y el botón fijo) */
-    .mapa-stage { order: 2; height: min(calc(100svh - 390px), 450px); min-height: 330px; border-radius: var(--radius) var(--radius) 0 0; }
+    .mapa-stage { order: 2; height: min(calc(100svh - 450px), 450px); min-height: 300px; border-radius: var(--radius) var(--radius) 0 0; }
     .mapa-result { padding: 12px 16px 10px; }
+    .mapa-promo { margin-bottom: 10px; padding: 9px 12px; }
     .mapa-escala { margin-top: 10px; padding-top: 10px; }
     .mapa-controles button { width: 40px; height: 40px; }
 }
@@ -849,6 +880,14 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 .sticky-cta.is-visible { transform: translateY(0); }
 .sticky-cta .btn { width: calc(100% - 62px); }
+/* Verde más oscuro que el del botón de WhatsApp, para que no se confundan */
+.sticky-cta-btn { background: var(--ok); color: #fff; box-shadow: 0 6px 16px rgba(21, 115, 71, .35); }
+.sticky-cta-btn { white-space: nowrap; padding-left: 12px; padding-right: 12px; gap: 8px; }
+@media (max-width: 380px) { .sticky-cta-btn { font-size: .95rem; } }
+.sticky-cta-btn:hover { background: #11603B; }
+.sticky-cta-dot { position: relative; flex: none; width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+.sticky-cta-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #fff; animation: promo-ping 1.8s cubic-bezier(0, 0, .2, 1) infinite; }
+@media (prefers-reduced-motion: reduce) { .sticky-cta-dot::after { animation: none; } }
 
 .floating-whatsapp {
     position: fixed; right: 1rem; bottom: 1rem; z-index: 55;
