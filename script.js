@@ -166,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const whatsappPhoneError = document.getElementById('whatsapp-phone-error');
     const formMessage = document.getElementById('formMessage');
     const whatsappFallback = document.getElementById('whatsappFallback');
-    const whatsappConfirmationUrl = 'https://wa.link/z41rr9';
+    const whatsappConfirmationUrl = 'https://wa.me/5491124923459?text=Ya%20registr%C3%A9%20mi%20asistencia%20en%20el%20formulario.';
 
     function getTodayValue() {
         const today = new Date();
