@@ -12,16 +12,16 @@
 window.FIXY_TARIFAS = {
   "fuente": "Mapa2026.png",
   "niveles": [
-    { "id": "n1", "monto": 2255 },
-    { "id": "n2", "monto": 2904 },
-    { "id": "n3", "monto": 3581 },
-    { "id": "n4", "monto": 4537 }
+    { "id": "n1", "monto": 2400 },
+    { "id": "n2", "monto": 3100 },
+    { "id": "n3", "monto": 3850 },
+    { "id": "n4", "monto": 5000 }
   ],
 
   "rango_destacado": {
-    "desde": 2255,
-    "hasta": 4538,
-    "_pendiente": "El mapa original indica $4537 y el texto original de la página indica $4.538. Se conservan ambos valores tal como estaban hasta que Fixy confirme cuál es el correcto."
+    "desde": 2400,
+    "hasta": 5000,
+    "_actualizado": "Valores actualizados por Fixy: CABA $2.400, 1er cordón $3.100, 2do cordón $3.850, 3er cordón $5.000."
   },
 
   "regiones": {
